@@ -1,8 +1,30 @@
-import type { ShipNote } from './types.ts';
+import { existsSync, readFileSync } from 'node:fs';
+import { extname } from 'node:path';
+import type { ShipNote, Screenshot } from './types.ts';
 import { riskSummary } from './risk.ts';
 
 function esc(s: string): string {
   return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+
+const MIME: Record<string, string> = { '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.gif': 'image/gif' };
+
+function shotDataUri(s: Screenshot): string | null {
+  try {
+    if (!s.path || !existsSync(s.path)) return null;
+    const mime = MIME[extname(s.path).toLowerCase()];
+    if (!mime) return null;
+    return `data:${mime};base64,${readFileSync(s.path).toString('base64')}`;
+  } catch { return null; }
+}
+
+function gallery(note: ShipNote): string {
+  if (!note.evidence.screenshots.length) return '<p>No screenshots.</p>';
+  return `<div class="gallery">${note.evidence.screenshots.map(s => {
+    const uri = shotDataUri(s);
+    const img = uri ? `<img src="${uri}" alt="${esc(s.caption)}" loading="lazy">` : `<div class="missing">image not found: ${esc(s.path)}</div>`;
+    return `<figure class="shot">${img}<figcaption><strong>${esc(s.caption)}</strong>${s.takenAt ? ` <span class="taken">${esc(s.takenAt)}</span>` : ''}${s.diffStatus ? ` <span class="diff ${esc(s.diffStatus)}">diff: ${esc(s.diffStatus)}</span>` : ''}${s.diffNote ? `<br><em>${esc(s.diffNote)}</em>` : ''}</figcaption></figure>`;
+  }).join('')}</div>`;
 }
 
 const SEV_COLOR: Record<string, string> = { low: '#2e7d32', medium: '#f9a825', high: '#ef6c00', critical: '#c62828' };
@@ -20,7 +42,6 @@ export function renderHtml(note: ShipNote): string {
   const commits = note.evidence.commits.map(c => `<li><code>${esc(c.shortSha)}</code> ${esc(c.message)} — ${esc(c.author)} (${esc(c.date || 'unknown')})</li>`).join('');
   const prs = note.evidence.pullRequests.map(p => `<li>#${p.number} ${esc(p.title)} (${esc(p.state)})${p.url ? ` — <a href="${esc(p.url)}">${esc(p.url)}</a>` : ''}</li>`).join('');
   const tests = note.evidence.testRuns.map(t => `<li>${esc(t.suite)}: ${esc(t.status)} — ${t.passed}/${t.total} passed, ${t.failed} failed, ${t.flaky} flaky, ${t.skipped} skipped</li>`).join('');
-  const shots = note.evidence.screenshots.map(s => `<li><strong>${esc(s.caption)}</strong> (${esc(s.id)})${s.diffStatus ? ` — diff: ${esc(s.diffStatus)}` : ''}${s.diffNote ? `<br><em>${esc(s.diffNote)}</em>` : ''}</li>`).join('');
   const unknowns = note.unknowns.length ? note.unknowns.map(u => `<li>${esc(u)}</li>`).join('') : '<li>None.</li>';
   const steps = note.rollback.steps.map((s, i) => `<li>${esc(s)}</li>`).join('');
   const notes = note.rollback.notes.map(n => `<p class="note">${esc(n)}</p>`).join('');
@@ -47,6 +68,14 @@ export function renderHtml(note: ShipNote): string {
   .badge { color: #fff; font-size: 0.7rem; font-weight: 700; padding: 2px 8px; border-radius: 4px; }
   .score { margin-left: auto; color: #555; font-variant-numeric: tabular-nums; }
   .ev { color: #555; font-size: 0.85rem; }
+  .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
+  .shot { margin: 0; border: 1px solid #e5e5e5; border-radius: 8px; overflow: hidden; background: #fff; }
+  .shot img { width: 100%; height: 160px; object-fit: cover; display: block; background: #f0f0f0; }
+  .shot .missing { padding: 40px 12px; text-align: center; color: #888; font-size: 0.85rem; }
+  .shot figcaption { padding: 8px 10px; font-size: 0.85rem; }
+  .shot .taken { color: #888; font-size: 0.75rem; }
+  .shot .diff { font-size: 0.7rem; font-weight: 700; padding: 1px 6px; border-radius: 4px; color: #fff; background: #555; }
+  .shot .diff.none { background: #2e7d32; } .shot .diff.changed { background: #c62828; } .shot .diff.unknown { background: #f9a825; }
   .note { background: #fff8e1; border-left: 4px solid #f9a825; padding: 8px 12px; border-radius: 4px; }
   code { background: #f0f0f0; padding: 1px 5px; border-radius: 4px; font-size: 0.85em; }
   @media print { body { padding: 0; } h2 { page-break-after: avoid; } .risk { page-break-inside: avoid; } }
@@ -75,7 +104,7 @@ ${notes}
 <h3>Commits</h3><ul>${commits || '<li>No commits.</li>'}</ul>
 <h3>Pull requests</h3><ul>${prs || '<li>No pull requests.</li>'}</ul>
 <h3>Test runs</h3><ul>${tests || '<li>No test runs.</li>'}</ul>
-<h3>Screenshots</h3><ul>${shots || '<li>No screenshots.</li>'}</ul>
+<h3>Screenshots</h3>${gallery(note)}
 <h2>Unknowns</h2>
 <ul>${unknowns}</ul>
 </body>
