@@ -17,3 +17,4 @@ export * from './git.ts';
 export * from './loaders.ts';
 export * from './risk.ts';
 export * from './rollback.ts';
+export * from './shipnote.ts';
