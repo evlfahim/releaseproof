@@ -35,7 +35,7 @@ Keep packages/core pure TypeScript with no vscode/DOM imports; CLI and web impor
 - [x] 5. Implement deterministic risk scoring and rollback planner; verify with `pnpm test -- risk`
 - [x] 6. Generate Markdown ship note with summary, why ship, risks, rollback and evidence; verify with `pnpm cli -- --repo . --out ship-note.md`
 - [x] 7. Generate printable HTML one-pager and proof.json; verify with `pnpm cli -- --repo . --html ship-note.html --json proof.json`
-- [ ] 8. Add screenshot gallery and captions from local images; verify by opening `ship-note.html`
+- [x] 8. Add screenshot gallery and captions from local images; verify by opening `ship-note.html`
 - [ ] 9. Add web UI with React/Vite that loads proof.json and renders the one-pager; verify with `pnpm web` and `pnpm test -- web`
 - [ ] 10. Add VS Code extension skeleton that calls core and shows the ship note in a webview; verify with `pnpm vscode:compile`
 - [ ] 11. Add CLI flags for offline mode, output format, since-tag and risk threshold; verify with `pnpm cli -- --help`
