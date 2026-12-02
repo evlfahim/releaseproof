@@ -72,7 +72,15 @@ Useful flags (see `pnpm cli -- --help`):
 
 ## Offline behavior
 
-ReleaseProof is local-first. By default it reads git history and local files only. The optional `--gh` flag shells out to the `gh` CLI to enrich pull requests; `--offline` (or absence of `--gh`) guarantees no network or CLI calls. Screenshots are embedded as data URIs in the HTML output, so the one-pager is fully self-contained.
+ReleaseProof is local-first. By default it reads git history and local files only — no account, no network, no `gh` call.
+
+- `--offline` guarantees zero network/CLI calls: no `gh` invocation, no network access. It also overrides `--gh`.
+- Without `--gh`, the CLI never shells out to `gh`.
+- `--gh` shells out to the `gh` CLI (`gh pr list --repo <repo> --state all --limit 50 --json ...`) to enrich the ship note with pull requests. This is the only optional network-touching step.
+- `gh` requires authentication. In automation, set the `GH_TOKEN` environment variable (or run `gh auth login` interactively). If `gh` is missing, unauthenticated, or fails, ReleaseProof prints a `warning: gh enrichment skipped: ...` line to stderr and continues with an empty PR list — it does not fail the run.
+- Screenshots are embedded as data URIs in the HTML output, so the one-pager is fully self-contained.
+
+Offline guarantee: with `--offline` (or without `--gh`), ReleaseProof makes no network or external-CLI calls; the only I/O is reading the repo, input files and screenshots.
 
 ## Outputs
 

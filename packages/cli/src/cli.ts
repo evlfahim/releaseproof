@@ -95,7 +95,7 @@ try {
 } catch (e) {
   fail((e as Error).message);
 }
-if (gh) proofInput.pullRequests = loadPullRequestsGh(repo, effectiveSince);
+if (gh) proofInput.pullRequests = loadPullRequestsGh(repo, effectiveSince, (msg) => console.error(`warning: ${msg}`));
 
 const note = buildShipNote(proofInput, 'unreleased', { riskThreshold });
 

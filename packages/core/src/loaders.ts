@@ -47,7 +47,7 @@ export function loadScreenshotsDir(dir: string): Screenshot[] {
   return out.sort((a, b) => a.id.localeCompare(b.id));
 }
 
-export function loadPullRequestsGh(repo: string, since?: string): PullRequest[] {
+export function loadPullRequestsGh(repo: string, since?: string, onError?: (message: string) => void): PullRequest[] {
   try {
     const args = ['pr', 'list', '--repo', repo, '--state', 'all', '--limit', '50',
       '--json', 'number,title,url,state,author,mergedAt,labels,commits'];
@@ -63,7 +63,8 @@ export function loadPullRequestsGh(repo: string, since?: string): PullRequest[] 
       labels: Array.isArray(r.labels) ? (r.labels as Array<{ name?: string }>).map(l => l.name).filter(Boolean) as string[] : undefined,
       commits: Array.isArray(r.commits) ? (r.commits as Array<{ oid?: string }>).map(c => c.oid).filter(Boolean) as string[] : [],
     }));
-  } catch {
+  } catch (e) {
+    onError?.(`gh enrichment skipped: ${(e as Error).message.split('\n')[0]}`);
     return [];
   }
 }
