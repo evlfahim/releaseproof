@@ -1,8 +1,34 @@
 # ReleaseProof
 
-Local-first release proof generator. Turns commits, PRs, test results and screenshots into a one-page ship note that explains **why a release is safe to ship**, **what could break**, and **how to roll back** — better than a changelog, because it shows the evidence behind the decision.
+**One page that tells you why a release is safe to ship — with the evidence.**
 
-No account, no cloud service required. Everything reads from your local repo, local JSON and local images.
+ReleaseProof turns commits, PRs, test results and screenshots into a one-page ship note: a summary, why it's safe to ship, a risk register, a rollback plan and the evidence behind each claim. Local-first — no account, no cloud, no required service.
+
+![Desktop screenshot](docs/screenshots/desktop.png)
+
+![Mobile screenshot](docs/screenshots/mobile.png)
+
+## Why it's better than the alternatives
+
+| Tool | What it gives you | What it misses |
+| --- | --- | --- |
+| Changelogs | A list of what changed | Never says *why* it's safe to ship |
+| Release-note generators | Generated notes from commits | Ignore test evidence and rollback risk |
+| CI dashboards | Pass/fail per job | Show status, not a decision-ready ship note |
+| Hosted release tools | Managed release pages | Require accounts and send code metadata to the cloud |
+| **ReleaseProof** | A one-page ship note with risks, rollback and evidence | — |
+
+## Features
+
+- Local-first: reads git history, local test JSON and screenshots — no account or paid service
+- One-page ship note in Markdown and printable HTML: summary, why ship, risk register, rollback plan, evidence
+- Deterministic risk scoring from changed files, test coverage, flaky/failing tests and screenshot diffs
+- PR/commit grouping with links to evidence and explicit unknowns
+- Screenshot evidence gallery with captions and visual diff-status badges
+- Rollback plan generated from tags, migrations, feature flags and last-known-good commit
+- Offline mode with optional `gh` CLI enrichment
+- Exportable artifacts: `ship-note.md`, `ship-note.html`, `proof.json`
+- VS Code extension and web UI over the same core engine
 
 ## Install
 
@@ -119,7 +145,7 @@ The extension (`packages/vscode-extension`) registers the `ReleaseProof: Show Sh
 - `packages/vscode-extension` wraps core via a thin extension host; package with `vsce` after compiling.
 - To publish the CLI as an npm package, build/bundle `packages/core` and `packages/cli` and set the `bin` entry to the compiled CLI.
 
-## Development
+## Tests
 
 ```sh
 pnpm test          # full Vitest suite
