@@ -1,0 +1,16 @@
+{
+  "name": "releaseproof",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local-first release proof generator",
+  "type": "module",
+  "scripts": {
+    "test": "vitest run",
+    "cli": "pnpm --filter @releaseproof/cli cli",
+    "web": "pnpm --filter @releaseproof/web dev",
+    "vscode:compile": "pnpm --filter @releaseproof/vscode-extension compile"
+  },
+  "devDependencies": {
+    "vitest": "^2.1.9"
+  }
+}

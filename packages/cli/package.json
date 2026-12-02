@@ -1,0 +1,16 @@
+{
+  "name": "@releaseproof/cli",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "releaseproof": "./src/cli.ts"
+  },
+  "scripts": {
+    "cli": "node --experimental-strip-types src/cli.ts",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@releaseproof/core": "workspace:*"
+  }
+}

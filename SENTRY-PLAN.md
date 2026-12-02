@@ -28,7 +28,7 @@ TypeScript/Node 20+, pnpm workspaces, Vitest, commander/yargs CLI, React+Vite we
 Keep packages/core pure TypeScript with no vscode/DOM imports; CLI and web import it directly; VS Code extension wraps core via a thin extension host calling the same API and renders a webview/sidebar; npm package can be installed as a CLI or imported as a library
 
 ## Steps
-- [ ] 1. Set up pnpm workspace with packages/core, packages/cli, packages/web and packages/vscode-extension; add Vitest and run `pnpm test`
+- [x] 1. Set up pnpm workspace with packages/core, packages/cli, packages/web and packages/vscode-extension; add Vitest and run `pnpm test`
 - [ ] 2. Implement core types for Commit, PullRequest, TestRun, Screenshot, RiskItem and ShipNote; add fixtures and `pnpm test`
 - [ ] 3. Add git reader that lists commits since last tag and changed files; verify with `pnpm cli -- --repo . --since v0.1.0 --json`
 - [ ] 4. Add PR/test/screenshot loaders for local JSON and optional gh CLI; verify with `pnpm cli -- --repo . --input ./fixtures/proof.json --json`
