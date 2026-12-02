@@ -44,4 +44,4 @@ Keep packages/core pure TypeScript with no vscode/DOM imports; CLI and web impor
 - [x] 14. Catch missing/invalid --input and --repo errors and print friendly messages with non-zero exit codes
 - [x] 15. Document --gh/GH_TOKEN behavior and offline guarantees in the README
 - [x] 16. Verify screenshot gallery markup and add visible diff-status badges to the HTML one-pager
-- [ ] 17. Add a non-zero exit or explicit warning when a repo yields an empty ship note
+- [x] 17. Add a non-zero exit or explicit warning when a repo yields an empty ship note
