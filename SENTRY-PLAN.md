@@ -29,7 +29,7 @@ Keep packages/core pure TypeScript with no vscode/DOM imports; CLI and web impor
 
 ## Steps
 - [x] 1. Set up pnpm workspace with packages/core, packages/cli, packages/web and packages/vscode-extension; add Vitest and run `pnpm test`
-- [ ] 2. Implement core types for Commit, PullRequest, TestRun, Screenshot, RiskItem and ShipNote; add fixtures and `pnpm test`
+- [x] 2. Implement core types for Commit, PullRequest, TestRun, Screenshot, RiskItem and ShipNote; add fixtures and `pnpm test`
 - [ ] 3. Add git reader that lists commits since last tag and changed files; verify with `pnpm cli -- --repo . --since v0.1.0 --json`
 - [ ] 4. Add PR/test/screenshot loaders for local JSON and optional gh CLI; verify with `pnpm cli -- --repo . --input ./fixtures/proof.json --json`
 - [ ] 5. Implement deterministic risk scoring and rollback planner; verify with `pnpm test -- risk`
