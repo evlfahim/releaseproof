@@ -1,5 +1,5 @@
-export * from './types';
-import type { ProofInput } from './types';
+export * from './types.ts';
+import type { ProofInput } from './types.ts';
 
 export const CORE_VERSION = '0.1.0';
 
@@ -46,3 +46,4 @@ export function parseProofInput(raw: unknown): ProofInput {
   }
   return input;
 }
+export * from './git.ts';
