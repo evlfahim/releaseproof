@@ -48,6 +48,13 @@ Useful flags (see `pnpm cli -- --help`):
 | `--html <file>` | Write printable HTML one-pager |
 | `--json [file]` | Print/write proof.json |
 
+### Exit codes
+
+- `0` — success
+- `1` — input/repo error (missing file, invalid JSON, missing tag, etc.)
+- `2` — invalid flag value (bad `--format`, `--risk-threshold` out of range)
+- `3` — ship note is empty (no commits, PRs, test runs or screenshots); a warning is printed and the note is still written/printed
+
 ## Input format
 
 `--input` expects a JSON file matching `ProofInput`:

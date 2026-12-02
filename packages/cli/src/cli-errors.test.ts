@@ -58,3 +58,28 @@ describe('cli error handling', () => {
     expect(r.stderr).toMatch(/screenshots directory not found/);
   });
 });
+
+describe('cli empty ship note', () => {
+  it('warns and exits 3 when repo yields no commits/evidence', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'rp-empty-'));
+    try {
+      execFileSync('git', ['init', '-q'], { cwd: dir });
+      execFileSync('git', ['-c', 'user.email=t@t', '-c', 'user.name=t', 'commit', '-q', '--allow-empty', '-m', 'init'], { cwd: dir });
+      execFileSync('git', ['tag', 'v1.0.0'], { cwd: dir });
+      const r = run(['--repo', dir, '--since', 'v1.0.0']);
+      expect(r.status).toBe(3);
+      expect(r.stderr).toMatch(/ship note is empty/);
+    } finally { rmSync(dir, { recursive: true, force: true }); }
+  });
+
+  it('exits 3 with warning when input has no evidence', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'rp-empty-'));
+    try {
+      const p = join(dir, 'empty.json');
+      writeFileSync(p, JSON.stringify({ repo: 'x', commits: [], pullRequests: [], testRuns: [], screenshots: [] }));
+      const r = run(['--repo', '.', '--input', p]);
+      expect(r.status).toBe(3);
+      expect(r.stderr).toMatch(/ship note is empty/);
+    } finally { rmSync(dir, { recursive: true, force: true }); }
+  });
+});

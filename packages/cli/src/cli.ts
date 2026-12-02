@@ -24,6 +24,8 @@ Options:
   --html <html>          Write printable HTML one-pager to <html>
   --json [proof.json]    Print/write proof.json (bare --json prints summary JSON to stdout)
   -h, --help             Show this help
+
+Exit codes: 0 success, 1 input/repo error, 2 invalid flag value, 3 empty ship note (warning printed)
 `;
 
 if (args.includes('--help') || args.includes('-h')) {
@@ -103,11 +105,17 @@ const wantMd = format === 'all' || format === 'md';
 const wantHtml = format === 'all' || format === 'html';
 const wantJson = format === 'all' || format === 'json';
 
+const isEmpty = note.evidence.commits.length === 0 && note.evidence.pullRequests.length === 0 && note.evidence.testRuns.length === 0 && note.evidence.screenshots.length === 0;
+
 let wrote = false;
 if (out && wantMd) { writeFileSync(out, renderMarkdown(note)); console.log(`wrote ${out}`); wrote = true; }
 if (html && wantHtml) { writeFileSync(html, renderHtml(note)); console.log(`wrote ${html}`); wrote = true; }
 if (json && jsonPath && wantJson) { writeFileSync(jsonPath, renderProofJson(note)); console.log(`wrote ${jsonPath}`); wrote = true; }
-if (wrote) process.exit(0);
+if (isEmpty) {
+  console.error('warning: ship note is empty (no commits, pull requests, test runs or screenshots)');
+  if (wrote) process.exit(3);
+}
+if (wrote) process.exit(isEmpty ? 3 : 0);
 
 if (json && wantJson) {
   if (format === 'json' && !jsonPath && args.indexOf('--json') < 0) {
@@ -129,3 +137,5 @@ if (json && wantJson) {
   console.log(`test runs: ${proofInput.testRuns.length}`);
   console.log(`screenshots: ${proofInput.screenshots.length}`);
 }
+if (isEmpty) process.exit(3);
+
