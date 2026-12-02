@@ -39,3 +39,20 @@ describe('git reader', () => {
     } finally { rmSync(dir, { recursive: true, force: true }); }
   });
 });
+
+import { assertGitRepo, tagExists } from './git';
+
+describe('assertGitRepo / tagExists', () => {
+  it('throws friendly errors', () => {
+    expect(() => assertGitRepo('/definitely/not/here')).toThrow(/does not exist/);
+    expect(() => assertGitRepo('/tmp')).toThrow(/not a git repository/);
+  });
+  it('tagExists detects tags', () => {
+    const dir = makeRepo();
+    try {
+      expect(tagExists(dir, 'v0.1.0')).toBe(true);
+      expect(tagExists(dir, 'v9.9.9')).toBe(false);
+      expect(() => assertGitRepo(dir)).not.toThrow();
+    } finally { rmSync(dir, { recursive: true, force: true }); }
+  });
+});

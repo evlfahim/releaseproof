@@ -4,20 +4,38 @@ import { join, basename, extname } from 'node:path';
 import type { PullRequest, Screenshot, TestRun, ProofInput } from './types.ts';
 import { parseProofInput } from './validate.ts';
 
+function readJsonFile(path: string, label: string): unknown {
+  let raw: string;
+  try {
+    raw = readFileSync(path, 'utf8');
+  } catch (e) {
+    throw new Error(`${label} not found or unreadable: ${path} (${(e as NodeJS.ErrnoException).code ?? 'error'})`);
+  }
+  try {
+    return JSON.parse(raw);
+  } catch (e) {
+    throw new Error(`${label} is not valid JSON: ${path} (${(e as Error).message})`);
+  }
+}
+
 export function loadProofInputFile(path: string): ProofInput {
-  const raw = JSON.parse(readFileSync(path, 'utf8'));
-  return parseProofInput(raw);
+  const raw = readJsonFile(path, 'proof input');
+  try {
+    return parseProofInput(raw);
+  } catch (e) {
+    throw new Error(`invalid proof input ${path}: ${(e as Error).message}`);
+  }
 }
 
 export function loadTestRunsFile(path: string): TestRun[] {
-  const raw = JSON.parse(readFileSync(path, 'utf8'));
-  const arr = Array.isArray(raw) ? raw : raw.testRuns;
-  if (!Array.isArray(arr)) throw new Error('test runs file must be an array or { testRuns: [...] }');
+  const raw = readJsonFile(path, 'test runs') as Record<string, unknown> | unknown[];
+  const arr = Array.isArray(raw) ? raw : (raw as Record<string, unknown>).testRuns;
+  if (!Array.isArray(arr)) throw new Error(`invalid test runs file ${path}: must be an array or { testRuns: [...] }`);
   return arr as TestRun[];
 }
 
 export function loadScreenshotsDir(dir: string): Screenshot[] {
-  if (!existsSync(dir)) return [];
+  if (!existsSync(dir)) throw new Error(`screenshots directory not found: ${dir}`);
   const exts = new Set(['.png', '.jpg', '.jpeg', '.webp', '.gif']);
   const out: Screenshot[] = [];
   for (const f of readdirSync(dir)) {

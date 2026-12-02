@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 import { writeFileSync } from 'node:fs';
-import { workspaceInfo, buildShipNote, renderMarkdown, renderHtml, renderProofJson, getLastTag, listCommitsSince, changedFilesSince, loadProofInputFile, loadTestRunsFile, loadScreenshotsDir, loadPullRequestsGh } from '@releaseproof/core';
+import { workspaceInfo, buildShipNote, renderMarkdown, renderHtml, renderProofJson, getLastTag, listCommitsSince, changedFilesSince, loadProofInputFile, loadTestRunsFile, loadScreenshotsDir, loadPullRequestsGh, assertGitRepo, tagExists } from '@releaseproof/core';
 
 const args = process.argv.slice(2);
 const get = (flag: string): string | undefined => {
@@ -32,7 +32,21 @@ if (args.includes('--help') || args.includes('-h')) {
 }
 
 const repo = get('--repo') ?? '.';
+
+function fail(msg: string, code = 1): never {
+  console.error(`error: ${msg}`);
+  process.exit(code);
+}
+
+try {
+  assertGitRepo(repo);
+} catch (e) {
+  fail((e as Error).message);
+}
 const since = get('--since');
+if (since && !tagExists(repo, since)) {
+  fail(`--since tag not found: ${since}`);
+}
 const input = get('--input');
 const tests = get('--tests');
 const shots = get('--screenshots');
@@ -62,7 +76,12 @@ let proofInput: import('@releaseproof/core').ProofInput;
 let files: string[];
 
 if (input) {
-  const p = loadProofInputFile(input);
+  let p: import('@releaseproof/core').ProofInput;
+  try {
+    p = loadProofInputFile(input);
+  } catch (e) {
+    fail((e as Error).message);
+  }
   proofInput = { ...p, repo: p.repo || repo, since: p.since ?? effectiveSince };
   files = [...new Set(p.commits.flatMap(c => c.files))];
 } else {
@@ -70,8 +89,12 @@ if (input) {
   files = changedFilesSince(repo, effectiveSince);
   proofInput = { repo, since: effectiveSince, commits, pullRequests: [], testRuns: [], screenshots: [], lastTag: lastTag ?? undefined };
 }
-if (tests) proofInput.testRuns = loadTestRunsFile(tests);
-if (shots) proofInput.screenshots = loadScreenshotsDir(shots);
+try {
+  if (tests) proofInput.testRuns = loadTestRunsFile(tests);
+  if (shots) proofInput.screenshots = loadScreenshotsDir(shots);
+} catch (e) {
+  fail((e as Error).message);
+}
 if (gh) proofInput.pullRequests = loadPullRequestsGh(repo, effectiveSince);
 
 const note = buildShipNote(proofInput, 'unreleased', { riskThreshold });

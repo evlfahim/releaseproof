@@ -1,4 +1,5 @@
 import { execFileSync } from 'node:child_process';
+import { existsSync, statSync } from 'node:fs';
 import type { Commit } from './types.ts';
 
 function git(repo: string, args: string[]): string {
@@ -47,5 +48,24 @@ export function changedFilesSince(repo: string, since?: string): string[] {
     return out ? [...new Set(out.split('\n').filter(Boolean))] : [];
   } catch {
     return [];
+  }
+}
+
+export function assertGitRepo(repo: string): void {
+  if (!existsSync(repo)) throw new Error(`repository path does not exist: ${repo}`);
+  if (!statSync(repo).isDirectory()) throw new Error(`repository path is not a directory: ${repo}`);
+  try {
+    execFileSync('git', ['-C', repo, 'rev-parse', '--is-inside-work-tree'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
+  } catch {
+    throw new Error(`not a git repository: ${repo}`);
+  }
+}
+
+export function tagExists(repo: string, tag: string): boolean {
+  try {
+    execFileSync('git', ['-C', repo, 'rev-parse', '--verify', '--quiet', `refs/tags/${tag}`], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
+    return true;
+  } catch {
+    return false;
   }
 }
