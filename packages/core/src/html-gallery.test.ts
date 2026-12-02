@@ -23,3 +23,15 @@ describe('screenshot gallery', () => {
     expect(html).toContain('button moved');
   });
 });
+
+describe('diff-status badges', () => {
+  it('renders a badge per screenshot and a gallery summary', () => {
+    const html = renderHtml(buildShipNote(input));
+    expect(html).toContain('gallery-summary');
+    expect(html).toContain('diff-badge none');
+    expect(html).toContain('diff-badge changed');
+    expect(html).toContain('no diff');
+    expect(html).toContain('changed</span>');
+    expect(html.match(/<figure/g)?.length).toBe(2);
+  });
+});

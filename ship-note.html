@@ -26,8 +26,10 @@
   .shot .missing { padding: 40px 12px; text-align: center; color: #888; font-size: 0.85rem; }
   .shot figcaption { padding: 8px 10px; font-size: 0.85rem; }
   .shot .taken { color: #888; font-size: 0.75rem; }
-  .shot .diff { font-size: 0.7rem; font-weight: 700; padding: 1px 6px; border-radius: 4px; color: #fff; background: #555; }
-  .shot .diff.none { background: #2e7d32; } .shot .diff.changed { background: #c62828; } .shot .diff.unknown { background: #f9a825; }
+  .gallery-summary { font-size: 0.85rem; color: #555; margin: 0 0 10px; }
+  .diff-badge { display: inline-block; font-size: 0.7rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; color: #fff; background: #555; margin-left: 6px; vertical-align: middle; }
+  .diff-badge.none { background: #2e7d32; } .diff-badge.changed { background: #c62828; } .diff-badge.unknown { background: #f9a825; color: #3a2a00; }
+  .gallery-summary .diff-badge { margin-left: 0; margin-right: 4px; }
   .note { background: #fff8e1; border-left: 4px solid #f9a825; padding: 8px 12px; border-radius: 4px; }
   code { background: #f0f0f0; padding: 1px 5px; border-radius: 4px; font-size: 0.85em; }
   @media print { body { padding: 0; } h2 { page-break-after: avoid; } .risk { page-break-inside: avoid; } }
@@ -35,53 +37,47 @@
 </head>
 <body>
 <h1>Ship Note — unreleased</h1>
-<p class="meta">Repo: example/releaseproof &nbsp;·&nbsp; Since: v0.1.0 &nbsp;·&nbsp; Generated: 2026-12-02T16:06:04.084Z</p>
-<div class="decision" style="background:#f9a825">NEEDS-REVIEW</div>
+<p class="meta">Repo: . &nbsp;·&nbsp; Since: v0.1.0 &nbsp;·&nbsp; Generated: 2026-12-02T16:33:27.580Z</p>
+<div class="decision" style="background:#c62828">DO-NOT-SHIP</div>
 <h2>Summary</h2>
-<div class="summary"><p>2 commit(s), 2 PR(s) (2 merged), 42 test(s) (0 failed, 1 flaky), 3 changed file(s).</p><p>Risk profile: 4 risk(s): 3 low, 1 medium</p></div>
+<div class="summary"><p>29 commit(s), 0 PR(s) (0 merged), 0 test(s) (0 failed, 0 flaky), 57 changed file(s).</p><p>Risk profile: 3 risk(s): 1 low, 1 high, 1 critical</p></div>
 <h2>Why ship</h2>
-<ul><li>All 42 tests pass (1 flaky).</li><li>2 PR(s) merged into the range.</li><li>No screenshot regressions detected.</li><li>Rollback anchor available: v0.1.0.</li></ul>
+<ul><li>Rollback anchor available: v0.1.0.</li></ul>
 <h2>Risk register</h2>
 <ul class="risks">
     <li class="risk">
-      <div class="risk-head"><span class="badge" style="background:#f9a825">MEDIUM</span>
-      <strong>1 migration(s)</strong><span class="score">35/100</span></div>
-      <p>0001_init</p>
-      <p class="ev">Evidence: 0001_init</p>
+      <div class="risk-head"><span class="badge" style="background:#c62828">CRITICAL</span>
+      <strong>57 file(s) changed</strong><span class="score">100/100</span></div>
+      <p>3 risky path(s): packages/vscode-extension/tsconfig.json, packages/web/vite.config.ts, vitest.config.ts</p>
+      <p class="ev">Evidence: packages/vscode-extension/tsconfig.json, packages/web/vite.config.ts, vitest.config.ts</p>
     </li>
     <li class="risk">
-      <div class="risk-head"><span class="badge" style="background:#2e7d32">LOW</span>
-      <strong>Screenshot diffs unverified</strong><span class="score">15/100</span></div>
-      <p>2 screenshot(s) have no diff status.</p>
-      <p class="ev">Evidence: home, settings</p>
-    </li>
-    <li class="risk">
-      <div class="risk-head"><span class="badge" style="background:#2e7d32">LOW</span>
-      <strong>3 file(s) changed</strong><span class="score">6/100</span></div>
-      <p>No high-risk paths touched.</p>
+      <div class="risk-head"><span class="badge" style="background:#ef6c00">HIGH</span>
+      <strong>No test evidence</strong><span class="score">60/100</span></div>
+      <p>No test runs were provided; safety cannot be verified from evidence.</p>
       
     </li>
     <li class="risk">
       <div class="risk-head"><span class="badge" style="background:#2e7d32">LOW</span>
-      <strong>1 flaky test(s)</strong><span class="score">6/100</span></div>
-      <p>0 failed, 1 flaky, 1 skipped out of 42 tests across 1 suite(s).</p>
-      <p class="ev">Evidence: unit</p>
+      <strong>No PR evidence</strong><span class="score">20/100</span></div>
+      <p>Commits exist but no pull requests were provided.</p>
+      
     </li></ul>
 <h2>Rollback plan</h2>
 <ul>
   <li>Last known good: v0.1.0</li>
   <li>Tag: v0.1.0</li>
-  <li>Migrations: 0001_init</li>
-  <li>Feature flags: new-ship-note</li>
+  
+  
 </ul>
-<ol><li>Revert to last-known-good commit v0.1.0.</li><li>Apply rollback migrations for: 0001_init.</li><li>Disable feature flags: new-ship-note.</li></ol>
-<p class="note">Migrations may be irreversible; confirm down-migrations exist.</p><p class="note">Latest commit in range: abc123d (feat: add ship note generator).</p>
+<ol><li>Revert to last-known-good tag v0.1.0.</li></ol>
+<p class="note">Latest commit in range: 4c3f47a (Step 15: Document --gh/GH_TOKEN behavior and offline guarantees in the README).</p>
 <h2>Evidence</h2>
-<h3>Commits</h3><ul><li><code>abc123d</code> feat: add ship note generator — Ada (2026-11-28T10:00:00Z)</li><li><code>def456a</code> fix: handle empty test run — Grace (2026-11-29T09:30:00Z)</li></ul>
-<h3>Pull requests</h3><ul><li>#12 Add ship note generator (merged) — <a href="https://example.com/pr/12">https://example.com/pr/12</a></li><li>#13 Handle empty test run (merged)</li></ul>
-<h3>Test runs</h3><ul><li>unit: passed — 40/42 passed, 0 failed, 1 flaky, 1 skipped</li></ul>
-<h3>Screenshots</h3><div class="gallery"><figure class="shot"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==" alt="home" loading="lazy"><figcaption><strong>home</strong></figcaption></figure><figure class="shot"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==" alt="settings" loading="lazy"><figcaption><strong>settings</strong></figcaption></figure></div>
+<h3>Commits</h3><ul><li><code>4c3f47a</code> Step 15: Document --gh/GH_TOKEN behavior and offline guarantees in the README — Jarvis Sentry (2026-12-02T16:30:43+00:00)</li><li><code>e0f9878</code> Document --gh/GH_TOKEN behavior and offline guarantees; warn on gh failure — Jarvis Sentry (2026-12-02T16:30:38+00:00)</li><li><code>7a41c93</code> Step 14: Catch missing/invalid --input and --repo errors and print friendly messages with non-zero exit codes — Jarvis Sentry (2026-12-02T16:28:41+00:00)</li><li><code>69a148a</code> Step 14: friendly CLI error handling for --repo/--input/--tests/--screenshots/--since — Jarvis Sentry (2026-12-02T16:28:35+00:00)</li><li><code>74ba797</code> Review: 8/10, 4 improvement steps added — Jarvis Sentry (2026-12-02T16:25:23+00:00)</li><li><code>8e2edcc</code> Step 13: Add README with install, run, input format, offline behavior and plugin/extension packaging notes; verify with `pnpm cli -- --repo . --out README-check.md` — Jarvis Sentry (2026-12-02T16:22:42+00:00)</li><li><code>03f7f3e</code> Add README with install, run, input format, offline behavior and packaging notes — Jarvis Sentry (2026-12-02T16:22:38+00:00)</li><li><code>e6d406c</code> Step 12: Add snapshot tests for Markdown/HTML output and a golden fixture; verify with `pnpm test -- snapshot` — Jarvis Sentry (2026-12-02T16:21:09+00:00)</li><li><code>2d818bd</code> Add snapshot tests and golden fixture for Markdown/HTML/proof.json — Jarvis Sentry (2026-12-02T16:21:05+00:00)</li><li><code>38e70eb</code> Step 11: Add CLI flags for offline mode, output format, since-tag and risk threshold; verify with `pnpm cli -- --help` — Jarvis Sentry (2026-12-02T16:17:12+00:00)</li><li><code>3cc38f4</code> cli: offline mode, output format, since-tag and risk threshold flags — Jarvis Sentry (2026-12-02T16:17:08+00:00)</li><li><code>d5b931c</code> Step 10: Add VS Code extension skeleton that calls core and shows the ship note in a webview; verify with `pnpm vscode:compile` — Jarvis Sentry (2026-12-02T16:13:23+00:00)</li><li><code>9709069</code> Step 10: VS Code extension skeleton with ship note webview — Jarvis Sentry (2026-12-02T16:13:18+00:00)</li><li><code>c12800d</code> Step 9: Add web UI with React/Vite that loads proof.json and renders the one-pager; verify with `pnpm web` and `pnpm test -- web` — Jarvis Sentry (2026-12-02T16:09:49+00:00)</li><li><code>71012b0</code> Step 9: React/Vite web UI renders proof.json one-pager — Jarvis Sentry (2026-12-02T16:09:44+00:00)</li><li><code>bbe9e93</code> Step 8: Add screenshot gallery and captions from local images; verify by opening `ship-note.html` — Jarvis Sentry (2026-12-02T16:06:18+00:00)</li><li><code>61c37ea</code> Step 8: screenshot gallery with captions and embedded images in HTML output — Jarvis Sentry (2026-12-02T16:06:10+00:00)</li><li><code>ebe6c31</code> Step 7: Generate printable HTML one-pager and proof.json; verify with `pnpm cli -- --repo . --html ship-note.html --json proof.json` — Jarvis Sentry (2026-12-02T16:04:14+00:00)</li><li><code>7e1c097</code> Step 7: printable HTML one-pager and proof.json output — Jarvis Sentry (2026-12-02T16:04:08+00:00)</li><li><code>44d44b3</code> Step 6: Generate Markdown ship note with summary, why ship, risks, rollback and evidence; verify with `pnpm cli -- --repo . --out ship-note.md` — Jarvis Sentry (2026-12-02T16:01:21+00:00)</li><li><code>a09b9d0</code> Step 6: Markdown ship note generator (buildShipNote, renderMarkdown) + CLI --out — Jarvis Sentry (2026-12-02T16:01:16+00:00)</li><li><code>6265b93</code> Step 5: Implement deterministic risk scoring and rollback planner; verify with `pnpm test -- risk` — Jarvis Sentry (2026-12-02T15:59:11+00:00)</li><li><code>190c32f</code> Step 5: deterministic risk scoring and rollback planner — Jarvis Sentry (2026-12-02T15:59:06+00:00)</li><li><code>5d992de</code> Step 4: Add PR/test/screenshot loaders for local JSON and optional gh CLI; verify with `pnpm cli -- --repo . --input ./fixtures/proof.json --json` — Jarvis Sentry (2026-12-02T15:57:16+00:00)</li><li><code>2fc7977</code> Step 4: PR/test/screenshot loaders for local JSON and optional gh CLI — Jarvis Sentry (2026-12-02T15:57:11+00:00)</li><li><code>ef5bf9c</code> Step 3: Add git reader that lists commits since last tag and changed files; verify with `pnpm cli -- --repo . --since v0.1.0 --json` — Jarvis Sentry (2026-12-02T15:55:08+00:00)</li><li><code>45a0c31</code> Step 3: Add git reader (commits since tag, changed files, last tag) — Jarvis Sentry (2026-12-02T15:55:03+00:00)</li><li><code>da3149d</code> Step 2: Implement core types for Commit, PullRequest, TestRun, Screenshot, RiskItem and ShipNote; add fixtures and `pnpm test` — Jarvis Sentry (2026-12-02T15:52:51+00:00)</li><li><code>3d12f05</code> Step 1: Set up pnpm workspace with packages/core, packages/cli, packages/web and packages/vscode-extension; add Vitest and run `pnpm test` — Jarvis Sentry (2026-12-02T15:51:27+00:00)</li></ul>
+<h3>Pull requests</h3><ul><li>No pull requests.</li></ul>
+<h3>Test runs</h3><ul><li>No test runs.</li></ul>
+<h3>Screenshots</h3><p>No screenshots.</p>
 <h2>Unknowns</h2>
-<ul><li>Some screenshot diffs are unverified.</li></ul>
+<ul><li>No test evidence provided.</li><li>No pull requests provided for the commits in range.</li></ul>
 </body>
 </html>

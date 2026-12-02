@@ -1,173 +1,449 @@
 {
   "version": "unreleased",
-  "generatedAt": "2026-12-02T16:06:04.084Z",
-  "repo": "example/releaseproof",
+  "generatedAt": "2026-12-02T16:33:27.580Z",
+  "repo": ".",
   "since": "v0.1.0",
-  "summary": "2 commit(s), 2 PR(s) (2 merged), 42 test(s) (0 failed, 1 flaky), 3 changed file(s).",
+  "summary": "29 commit(s), 0 PR(s) (0 merged), 0 test(s) (0 failed, 0 flaky), 57 changed file(s).",
   "whyShip": [
-    "All 42 tests pass (1 flaky).",
-    "2 PR(s) merged into the range.",
-    "No screenshot regressions detected.",
     "Rollback anchor available: v0.1.0."
   ],
   "risks": [
     {
-      "id": "migrations",
-      "title": "1 migration(s)",
-      "severity": "medium",
-      "score": 35,
-      "category": "rollback",
-      "detail": "0001_init",
-      "evidence": [
-        "0001_init"
-      ]
-    },
-    {
-      "id": "screenshots-unknown",
-      "title": "Screenshot diffs unverified",
-      "severity": "low",
-      "score": 15,
-      "category": "screenshots",
-      "detail": "2 screenshot(s) have no diff status.",
-      "evidence": [
-        "home",
-        "settings"
-      ]
-    },
-    {
       "id": "files-changed",
-      "title": "3 file(s) changed",
-      "severity": "low",
-      "score": 6,
+      "title": "57 file(s) changed",
+      "severity": "critical",
+      "score": 100,
       "category": "files",
-      "detail": "No high-risk paths touched.",
+      "detail": "3 risky path(s): packages/vscode-extension/tsconfig.json, packages/web/vite.config.ts, vitest.config.ts",
+      "evidence": [
+        "packages/vscode-extension/tsconfig.json",
+        "packages/web/vite.config.ts",
+        "vitest.config.ts"
+      ]
+    },
+    {
+      "id": "tests-missing",
+      "title": "No test evidence",
+      "severity": "high",
+      "score": 60,
+      "category": "tests",
+      "detail": "No test runs were provided; safety cannot be verified from evidence.",
       "evidence": []
     },
     {
-      "id": "tests-failures",
-      "title": "1 flaky test(s)",
+      "id": "prs-missing",
+      "title": "No PR evidence",
       "severity": "low",
-      "score": 6,
-      "category": "tests",
-      "detail": "0 failed, 1 flaky, 1 skipped out of 42 tests across 1 suite(s).",
-      "evidence": [
-        "unit"
-      ]
+      "score": 20,
+      "category": "unknown",
+      "detail": "Commits exist but no pull requests were provided.",
+      "evidence": []
     }
   ],
   "rollback": {
     "lastKnownGood": "v0.1.0",
     "tag": "v0.1.0",
-    "migrations": [
-      "0001_init"
-    ],
-    "featureFlags": [
-      "new-ship-note"
-    ],
+    "migrations": [],
+    "featureFlags": [],
     "steps": [
-      "Revert to last-known-good commit v0.1.0.",
-      "Apply rollback migrations for: 0001_init.",
-      "Disable feature flags: new-ship-note."
+      "Revert to last-known-good tag v0.1.0."
     ],
     "notes": [
-      "Migrations may be irreversible; confirm down-migrations exist.",
-      "Latest commit in range: abc123d (feat: add ship note generator)."
+      "Latest commit in range: 4c3f47a (Step 15: Document --gh/GH_TOKEN behavior and offline guarantees in the README)."
     ]
   },
   "evidence": {
     "commits": [
       {
-        "sha": "abc123def456",
-        "shortSha": "abc123d",
-        "message": "feat: add ship note generator",
-        "author": "Ada",
-        "date": "2026-11-28T10:00:00Z",
+        "sha": "4c3f47a74e2529b79f45a4886f0a20b3a08ffd3b",
+        "shortSha": "4c3f47a",
+        "message": "Step 15: Document --gh/GH_TOKEN behavior and offline guarantees in the README",
+        "author": "Jarvis Sentry",
+        "date": "2026-12-02T16:30:43+00:00",
         "files": [
+          "SENTRY-PLAN.md"
+        ]
+      },
+      {
+        "sha": "e0f98786fc0bcc9428c63af9672d103e334d993d",
+        "shortSha": "e0f9878",
+        "message": "Document --gh/GH_TOKEN behavior and offline guarantees; warn on gh failure",
+        "author": "Jarvis Sentry",
+        "date": "2026-12-02T16:30:38+00:00",
+        "files": [
+          "README.md",
+          "SENTRY-LOG.md",
+          "packages/cli/src/cli.ts",
+          "packages/core/src/loaders.ts"
+        ]
+      },
+      {
+        "sha": "7a41c93e68f3e9390d8617e65ce7ea34383fac9e",
+        "shortSha": "7a41c93",
+        "message": "Step 14: Catch missing/invalid --input and --repo errors and print friendly messages with non-zero exit codes",
+        "author": "Jarvis Sentry",
+        "date": "2026-12-02T16:28:41+00:00",
+        "files": [
+          "SENTRY-PLAN.md"
+        ]
+      },
+      {
+        "sha": "69a148ab348613af1afee1d61b7c8fc7e4f835a8",
+        "shortSha": "69a148a",
+        "message": "Step 14: friendly CLI error handling for --repo/--input/--tests/--screenshots/--since",
+        "author": "Jarvis Sentry",
+        "date": "2026-12-02T16:28:35+00:00",
+        "files": [
+          "packages/cli/src/cli-errors.test.ts",
+          "packages/cli/src/cli.ts",
+          "packages/core/src/git.test.ts",
+          "packages/core/src/git.ts",
+          "packages/core/src/loaders.ts"
+        ]
+      },
+      {
+        "sha": "74ba797263f7a828f67b8768f20cc95c12bea63d",
+        "shortSha": "74ba797",
+        "message": "Review: 8/10, 4 improvement steps added",
+        "author": "Jarvis Sentry",
+        "date": "2026-12-02T16:25:23+00:00",
+        "files": [
+          "SENTRY-LOG.md",
+          "SENTRY-PLAN.md"
+        ]
+      },
+      {
+        "sha": "8e2edcc84ee0e31366bc0d0c308bbfa10c91bcf7",
+        "shortSha": "8e2edcc",
+        "message": "Step 13: Add README with install, run, input format, offline behavior and plugin/extension packaging notes; verify with `pnpm cli -- --repo . --out README-check.md`",
+        "author": "Jarvis Sentry",
+        "date": "2026-12-02T16:22:42+00:00",
+        "files": [
+          "SENTRY-LOG.md",
+          "SENTRY-PLAN.md"
+        ]
+      },
+      {
+        "sha": "03f7f3e8e237da99d1b54954bdd5a1e2f5fbe48b",
+        "shortSha": "03f7f3e",
+        "message": "Add README with install, run, input format, offline behavior and packaging notes",
+        "author": "Jarvis Sentry",
+        "date": "2026-12-02T16:22:38+00:00",
+        "files": [
+          "README.md"
+        ]
+      },
+      {
+        "sha": "e6d406caaa5fcfb6c93a3b1640d14d98fdefbc34",
+        "shortSha": "e6d406c",
+        "message": "Step 12: Add snapshot tests for Markdown/HTML output and a golden fixture; verify with `pnpm test -- snapshot`",
+        "author": "Jarvis Sentry",
+        "date": "2026-12-02T16:21:09+00:00",
+        "files": [
+          "SENTRY-PLAN.md"
+        ]
+      },
+      {
+        "sha": "2d818bd30f916f5d04b1380354600f03f48647c8",
+        "shortSha": "2d818bd",
+        "message": "Add snapshot tests and golden fixture for Markdown/HTML/proof.json",
+        "author": "Jarvis Sentry",
+        "date": "2026-12-02T16:21:05+00:00",
+        "files": [
+          "SENTRY-LOG.md",
+          "packages/core/fixtures/golden/input.json",
+          "packages/core/fixtures/golden/proof.json",
+          "packages/core/fixtures/golden/ship-note.html",
+          "packages/core/fixtures/golden/ship-note.md",
+          "packages/core/src/__snapshots__/snapshot.test.ts.snap",
+          "packages/core/src/shipnote.ts",
+          "packages/core/src/snapshot.test.ts"
+        ]
+      },
+      {
+        "sha": "38e70eb8131adcc17f279dd38f08034ff2b681e7",
+        "shortSha": "38e70eb",
+        "message": "Step 11: Add CLI flags for offline mode, output format, since-tag and risk threshold; verify with `pnpm cli -- --help`",
+        "author": "Jarvis Sentry",
+        "date": "2026-12-02T16:17:12+00:00",
+        "files": [
+          "SENTRY-PLAN.md"
+        ]
+      },
+      {
+        "sha": "3cc38f4595f82d11e89b1fb6ec1d995283f7cab9",
+        "shortSha": "3cc38f4",
+        "message": "cli: offline mode, output format, since-tag and risk threshold flags",
+        "author": "Jarvis Sentry",
+        "date": "2026-12-02T16:17:08+00:00",
+        "files": [
+          "SENTRY-LOG.md",
+          "packages/cli/src/cli.ts",
+          "packages/core/src/shipnote.test.ts",
+          "packages/core/src/shipnote.ts"
+        ]
+      },
+      {
+        "sha": "d5b931c4a838d56dac372b484318fecec6032fbe",
+        "shortSha": "d5b931c",
+        "message": "Step 10: Add VS Code extension skeleton that calls core and shows the ship note in a webview; verify with `pnpm vscode:compile`",
+        "author": "Jarvis Sentry",
+        "date": "2026-12-02T16:13:23+00:00",
+        "files": [
+          "SENTRY-PLAN.md"
+        ]
+      },
+      {
+        "sha": "9709069b57ca389eda39fdd1ff15905634f0cf04",
+        "shortSha": "9709069",
+        "message": "Step 10: VS Code extension skeleton with ship note webview",
+        "author": "Jarvis Sentry",
+        "date": "2026-12-02T16:13:18+00:00",
+        "files": [
+          "SENTRY-LOG.md",
+          "packages/vscode-extension/package.json",
+          "packages/vscode-extension/src/extension.test.ts",
+          "packages/vscode-extension/src/extension.ts",
+          "packages/vscode-extension/tsconfig.json",
+          "pnpm-lock.yaml"
+        ]
+      },
+      {
+        "sha": "c12800d20d87516500be394d1b80ed993fff8eb3",
+        "shortSha": "c12800d",
+        "message": "Step 9: Add web UI with React/Vite that loads proof.json and renders the one-pager; verify with `pnpm web` and `pnpm test -- web`",
+        "author": "Jarvis Sentry",
+        "date": "2026-12-02T16:09:49+00:00",
+        "files": [
+          "SENTRY-PLAN.md"
+        ]
+      },
+      {
+        "sha": "71012b0cd808137cdbb8061f8e779cd670b0e386",
+        "shortSha": "71012b0",
+        "message": "Step 9: React/Vite web UI renders proof.json one-pager",
+        "author": "Jarvis Sentry",
+        "date": "2026-12-02T16:09:44+00:00",
+        "files": [
+          "SENTRY-LOG.md",
+          "packages/web/index.html",
+          "packages/web/package.json",
+          "packages/web/public/proof.json",
+          "packages/web/src/App.test.tsx",
+          "packages/web/src/App.tsx",
+          "packages/web/src/loadProof.test.ts",
+          "packages/web/src/loadProof.ts",
+          "packages/web/src/main.test.ts",
+          "packages/web/src/main.ts",
+          "packages/web/src/main.tsx",
+          "packages/web/src/styles.css",
+          "packages/web/vite.config.ts",
+          "pnpm-lock.yaml",
+          "vitest.config.ts"
+        ]
+      },
+      {
+        "sha": "bbe9e93c2498e4f2ec49def2b74c5fe69b6c9928",
+        "shortSha": "bbe9e93",
+        "message": "Step 8: Add screenshot gallery and captions from local images; verify by opening `ship-note.html`",
+        "author": "Jarvis Sentry",
+        "date": "2026-12-02T16:06:18+00:00",
+        "files": [
+          "SENTRY-PLAN.md"
+        ]
+      },
+      {
+        "sha": "61c37ea074d3fd8e35c0888448d1166bed93ffdc",
+        "shortSha": "61c37ea",
+        "message": "Step 8: screenshot gallery with captions and embedded images in HTML output",
+        "author": "Jarvis Sentry",
+        "date": "2026-12-02T16:06:10+00:00",
+        "files": [
+          "SENTRY-LOG.md",
+          "fixtures/shots/home.png",
+          "fixtures/shots/settings.png",
+          "packages/core/src/html-gallery.test.ts",
+          "packages/core/src/html.ts",
+          "proof.json",
+          "ship-note.html"
+        ]
+      },
+      {
+        "sha": "ebe6c31b59996d8860d1c3dba17c5338ae80dfcd",
+        "shortSha": "ebe6c31",
+        "message": "Step 7: Generate printable HTML one-pager and proof.json; verify with `pnpm cli -- --repo . --html ship-note.html --json proof.json`",
+        "author": "Jarvis Sentry",
+        "date": "2026-12-02T16:04:14+00:00",
+        "files": [
+          "SENTRY-LOG.md",
+          "SENTRY-PLAN.md",
+          "proof.json",
+          "ship-note.html"
+        ]
+      },
+      {
+        "sha": "7e1c097ca9408647fae6b7c47b65c5c3a001885a",
+        "shortSha": "7e1c097",
+        "message": "Step 7: printable HTML one-pager and proof.json output",
+        "author": "Jarvis Sentry",
+        "date": "2026-12-02T16:04:08+00:00",
+        "files": [
+          "packages/cli/src/cli.ts",
+          "packages/core/src/html.test.ts",
+          "packages/core/src/html.ts",
+          "packages/core/src/index.ts"
+        ]
+      },
+      {
+        "sha": "44d44b3102e02fcfc240a76bb03912407270fbb7",
+        "shortSha": "44d44b3",
+        "message": "Step 6: Generate Markdown ship note with summary, why ship, risks, rollback and evidence; verify with `pnpm cli -- --repo . --out ship-note.md`",
+        "author": "Jarvis Sentry",
+        "date": "2026-12-02T16:01:21+00:00",
+        "files": [
+          "SENTRY-PLAN.md"
+        ]
+      },
+      {
+        "sha": "a09b9d0d8b4f523a2d31021def97bd631d81185e",
+        "shortSha": "a09b9d0",
+        "message": "Step 6: Markdown ship note generator (buildShipNote, renderMarkdown) + CLI --out",
+        "author": "Jarvis Sentry",
+        "date": "2026-12-02T16:01:16+00:00",
+        "files": [
+          "SENTRY-LOG.md",
+          "packages/cli/src/cli.ts",
           "packages/core/src/index.ts",
-          "packages/cli/src/cli.ts"
-        ],
-        "prNumber": 12,
-        "prUrl": "https://example.com/pr/12"
+          "packages/core/src/shipnote.test.ts",
+          "packages/core/src/shipnote.ts"
+        ]
       },
       {
-        "sha": "def456abc123",
-        "shortSha": "def456a",
-        "message": "fix: handle empty test run",
-        "author": "Grace",
-        "date": "2026-11-29T09:30:00Z",
+        "sha": "6265b9388d589c9f5da3fd1655a3de290220a53e",
+        "shortSha": "6265b93",
+        "message": "Step 5: Implement deterministic risk scoring and rollback planner; verify with `pnpm test -- risk`",
+        "author": "Jarvis Sentry",
+        "date": "2026-12-02T15:59:11+00:00",
         "files": [
+          "SENTRY-PLAN.md"
+        ]
+      },
+      {
+        "sha": "190c32fd0252b46f1f0566c20a13b581a8a6a819",
+        "shortSha": "190c32f",
+        "message": "Step 5: deterministic risk scoring and rollback planner",
+        "author": "Jarvis Sentry",
+        "date": "2026-12-02T15:59:06+00:00",
+        "files": [
+          "SENTRY-LOG.md",
+          "packages/core/src/index.ts",
+          "packages/core/src/risk.test.ts",
+          "packages/core/src/risk.ts",
+          "packages/core/src/rollback.ts"
+        ]
+      },
+      {
+        "sha": "5d992deadae70480c0857383b5ef6e5e09e4b1d8",
+        "shortSha": "5d992de",
+        "message": "Step 4: Add PR/test/screenshot loaders for local JSON and optional gh CLI; verify with `pnpm cli -- --repo . --input ./fixtures/proof.json --json`",
+        "author": "Jarvis Sentry",
+        "date": "2026-12-02T15:57:16+00:00",
+        "files": [
+          "SENTRY-PLAN.md"
+        ]
+      },
+      {
+        "sha": "2fc797773836bde107a219ff8a170ea5a284a222",
+        "shortSha": "2fc7977",
+        "message": "Step 4: PR/test/screenshot loaders for local JSON and optional gh CLI",
+        "author": "Jarvis Sentry",
+        "date": "2026-12-02T15:57:11+00:00",
+        "files": [
+          "SENTRY-LOG.md",
+          "fixtures/proof.json",
+          "package.json",
+          "packages/cli/src/cli.ts",
+          "packages/core/src/index.ts",
+          "packages/core/src/loaders.test.ts",
+          "packages/core/src/loaders.ts",
+          "packages/core/src/validate.ts"
+        ]
+      },
+      {
+        "sha": "ef5bf9c186658b968cb39a74cdacee359aac3979",
+        "shortSha": "ef5bf9c",
+        "message": "Step 3: Add git reader that lists commits since last tag and changed files; verify with `pnpm cli -- --repo . --since v0.1.0 --json`",
+        "author": "Jarvis Sentry",
+        "date": "2026-12-02T15:55:08+00:00",
+        "files": [
+          "SENTRY-PLAN.md"
+        ]
+      },
+      {
+        "sha": "45a0c31025017aa75df75d53ad642422d3dc4bf1",
+        "shortSha": "45a0c31",
+        "message": "Step 3: Add git reader (commits since tag, changed files, last tag)",
+        "author": "Jarvis Sentry",
+        "date": "2026-12-02T15:55:03+00:00",
+        "files": [
+          "SENTRY-LOG.md",
+          "packages/cli/src/cli.ts",
+          "packages/core/src/git.test.ts",
+          "packages/core/src/git.ts",
+          "packages/core/src/index.ts"
+        ]
+      },
+      {
+        "sha": "da3149dd036f02d9905a829db37c1f1d66ee30af",
+        "shortSha": "da3149d",
+        "message": "Step 2: Implement core types for Commit, PullRequest, TestRun, Screenshot, RiskItem and ShipNote; add fixtures and `pnpm test`",
+        "author": "Jarvis Sentry",
+        "date": "2026-12-02T15:52:51+00:00",
+        "files": [
+          "SENTRY-LOG.md",
+          "SENTRY-PLAN.md",
+          "packages/core/fixtures/proof.json",
+          "packages/core/src/index.ts",
+          "packages/core/src/types.test.ts",
           "packages/core/src/types.ts"
-        ],
-        "prNumber": 13
-      }
-    ],
-    "pullRequests": [
-      {
-        "number": 12,
-        "title": "Add ship note generator",
-        "url": "https://example.com/pr/12",
-        "state": "merged",
-        "author": "Ada",
-        "mergedAt": "2026-11-28T11:00:00Z",
-        "labels": [
-          "feature"
-        ],
-        "commits": [
-          "abc123def456"
         ]
       },
       {
-        "number": 13,
-        "title": "Handle empty test run",
-        "state": "merged",
-        "author": "Grace",
-        "mergedAt": "2026-11-29T10:00:00Z",
-        "commits": [
-          "def456abc123"
+        "sha": "3d12f053ebbf3e3e4667d2affc5352ab6cd1193f",
+        "shortSha": "3d12f05",
+        "message": "Step 1: Set up pnpm workspace with packages/core, packages/cli, packages/web and packages/vscode-extension; add Vitest and run `pnpm test`",
+        "author": "Jarvis Sentry",
+        "date": "2026-12-02T15:51:27+00:00",
+        "files": [
+          "SENTRY-PLAN.md",
+          "package.json",
+          "packages/cli/package.json",
+          "packages/cli/src/cli.test.ts",
+          "packages/cli/src/cli.ts",
+          "packages/core/package.json",
+          "packages/core/src/index.test.ts",
+          "packages/core/src/index.ts",
+          "packages/vscode-extension/package.json",
+          "packages/vscode-extension/src/extension.test.ts",
+          "packages/vscode-extension/src/extension.ts",
+          "packages/vscode-extension/tsconfig.json",
+          "packages/web/index.html",
+          "packages/web/package.json",
+          "packages/web/src/main.test.ts",
+          "packages/web/src/main.ts",
+          "pnpm-lock.yaml",
+          "pnpm-workspace.yaml",
+          "vitest.config.ts"
         ]
       }
     ],
-    "testRuns": [
-      {
-        "suite": "unit",
-        "status": "passed",
-        "startedAt": "2026-11-29T12:00:00Z",
-        "finishedAt": "2026-11-29T12:01:00Z",
-        "total": 42,
-        "passed": 40,
-        "failed": 0,
-        "skipped": 1,
-        "flaky": 1,
-        "results": [
-          {
-            "name": "risk scoring",
-            "status": "flaky",
-            "durationMs": 120,
-            "retries": 1
-          },
-          {
-            "name": "markdown output",
-            "status": "passed",
-            "durationMs": 80
-          }
-        ]
-      }
-    ],
-    "screenshots": [
-      {
-        "id": "home",
-        "path": "fixtures/shots/home.png",
-        "caption": "home"
-      },
-      {
-        "id": "settings",
-        "path": "fixtures/shots/settings.png",
-        "caption": "settings"
-      }
-    ]
+    "pullRequests": [],
+    "testRuns": [],
+    "screenshots": []
   },
   "unknowns": [
-    "Some screenshot diffs are unverified."
+    "No test evidence provided.",
+    "No pull requests provided for the commits in range."
   ],
-  "decision": "needs-review"
+  "decision": "do-not-ship"
 }

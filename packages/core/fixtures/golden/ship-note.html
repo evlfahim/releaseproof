@@ -26,8 +26,10 @@
   .shot .missing { padding: 40px 12px; text-align: center; color: #888; font-size: 0.85rem; }
   .shot figcaption { padding: 8px 10px; font-size: 0.85rem; }
   .shot .taken { color: #888; font-size: 0.75rem; }
-  .shot .diff { font-size: 0.7rem; font-weight: 700; padding: 1px 6px; border-radius: 4px; color: #fff; background: #555; }
-  .shot .diff.none { background: #2e7d32; } .shot .diff.changed { background: #c62828; } .shot .diff.unknown { background: #f9a825; }
+  .gallery-summary { font-size: 0.85rem; color: #555; margin: 0 0 10px; }
+  .diff-badge { display: inline-block; font-size: 0.7rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; color: #fff; background: #555; margin-left: 6px; vertical-align: middle; }
+  .diff-badge.none { background: #2e7d32; } .diff-badge.changed { background: #c62828; } .diff-badge.unknown { background: #f9a825; color: #3a2a00; }
+  .gallery-summary .diff-badge { margin-left: 0; margin-right: 4px; }
   .note { background: #fff8e1; border-left: 4px solid #f9a825; padding: 8px 12px; border-radius: 4px; }
   code { background: #f0f0f0; padding: 1px 5px; border-radius: 4px; font-size: 0.85em; }
   @media print { body { padding: 0; } h2 { page-break-after: avoid; } .risk { page-break-inside: avoid; } }
@@ -74,7 +76,7 @@
 <h3>Commits</h3><ul><li><code>abc123d</code> feat: add ship note generator — Ada (2026-11-28T10:00:00Z)</li><li><code>def456a</code> fix: handle empty test run — Grace (2026-11-29T09:30:00Z)</li></ul>
 <h3>Pull requests</h3><ul><li>#12 Add ship note generator (merged) — <a href="https://example.com/pr/12">https://example.com/pr/12</a></li><li>#13 Handle empty test run (merged)</li></ul>
 <h3>Test runs</h3><ul><li>unit: passed — 40/42 passed, 0 failed, 1 flaky, 1 skipped</li></ul>
-<h3>Screenshots</h3><div class="gallery"><figure class="shot"><div class="missing">image not found: fixtures/shots/does-not-exist.png</div><figcaption><strong>Home page renders ship note</strong> <span class="taken">2026-11-29T12:05:00Z</span> <span class="diff none">diff: none</span></figcaption></figure></div>
+<h3>Screenshots</h3><p class="gallery-summary">1 screenshot · <span class="diff-badge none">1 no diff</span> <span class="diff-badge changed">0 changed</span> <span class="diff-badge unknown">0 unknown</span></p><div class="gallery"><figure class="shot"><div class="missing">image not found: fixtures/shots/does-not-exist.png</div><figcaption><strong>Home page renders ship note</strong> <span class="taken">2026-11-29T12:05:00Z</span><span class="diff-badge none">no diff</span></figcaption></figure></div>
 <h2>Unknowns</h2>
 <ul><li>None.</li></ul>
 </body>

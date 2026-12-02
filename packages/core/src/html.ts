@@ -18,13 +18,22 @@ function shotDataUri(s: Screenshot): string | null {
   } catch { return null; }
 }
 
+const DIFF_LABEL: Record<string, string> = { none: 'no diff', changed: 'changed', unknown: 'unknown' };
+
 function gallery(note: ShipNote): string {
-  if (!note.evidence.screenshots.length) return '<p>No screenshots.</p>';
-  return `<div class="gallery">${note.evidence.screenshots.map(s => {
+  const shots = note.evidence.screenshots;
+  if (!shots.length) return '<p>No screenshots.</p>';
+  const counts = { none: 0, changed: 0, unknown: 0 };
+  for (const s of shots) counts[s.diffStatus ?? 'unknown'] = (counts[s.diffStatus ?? 'unknown'] ?? 0) + 1;
+  const summary = `<p class="gallery-summary">${shots.length} screenshot${shots.length === 1 ? '' : 's'} · <span class="diff-badge none">${counts.none} no diff</span> <span class="diff-badge changed">${counts.changed} changed</span> <span class="diff-badge unknown">${counts.unknown} unknown</span></p>`;
+  const figures = shots.map(s => {
     const uri = shotDataUri(s);
     const img = uri ? `<img src="${uri}" alt="${esc(s.caption)}" loading="lazy">` : `<div class="missing">image not found: ${esc(s.path)}</div>`;
-    return `<figure class="shot">${img}<figcaption><strong>${esc(s.caption)}</strong>${s.takenAt ? ` <span class="taken">${esc(s.takenAt)}</span>` : ''}${s.diffStatus ? ` <span class="diff ${esc(s.diffStatus)}">diff: ${esc(s.diffStatus)}</span>` : ''}${s.diffNote ? `<br><em>${esc(s.diffNote)}</em>` : ''}</figcaption></figure>`;
-  }).join('')}</div>`;
+    const status = s.diffStatus ?? 'unknown';
+    const badge = `<span class="diff-badge ${esc(status)}">${esc(DIFF_LABEL[status] ?? status)}</span>`;
+    return `<figure class="shot">${img}<figcaption><strong>${esc(s.caption)}</strong>${s.takenAt ? ` <span class="taken">${esc(s.takenAt)}</span>` : ''}${badge}${s.diffNote ? `<br><em>${esc(s.diffNote)}</em>` : ''}</figcaption></figure>`;
+  }).join('');
+  return `${summary}<div class="gallery">${figures}</div>`;
 }
 
 const SEV_COLOR: Record<string, string> = { low: '#2e7d32', medium: '#f9a825', high: '#ef6c00', critical: '#c62828' };
@@ -74,8 +83,10 @@ export function renderHtml(note: ShipNote): string {
   .shot .missing { padding: 40px 12px; text-align: center; color: #888; font-size: 0.85rem; }
   .shot figcaption { padding: 8px 10px; font-size: 0.85rem; }
   .shot .taken { color: #888; font-size: 0.75rem; }
-  .shot .diff { font-size: 0.7rem; font-weight: 700; padding: 1px 6px; border-radius: 4px; color: #fff; background: #555; }
-  .shot .diff.none { background: #2e7d32; } .shot .diff.changed { background: #c62828; } .shot .diff.unknown { background: #f9a825; }
+  .gallery-summary { font-size: 0.85rem; color: #555; margin: 0 0 10px; }
+  .diff-badge { display: inline-block; font-size: 0.7rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; color: #fff; background: #555; margin-left: 6px; vertical-align: middle; }
+  .diff-badge.none { background: #2e7d32; } .diff-badge.changed { background: #c62828; } .diff-badge.unknown { background: #f9a825; color: #3a2a00; }
+  .gallery-summary .diff-badge { margin-left: 0; margin-right: 4px; }
   .note { background: #fff8e1; border-left: 4px solid #f9a825; padding: 8px 12px; border-radius: 4px; }
   code { background: #f0f0f0; padding: 1px 5px; border-radius: 4px; font-size: 0.85em; }
   @media print { body { padding: 0; } h2 { page-break-after: avoid; } .risk { page-break-inside: avoid; } }
