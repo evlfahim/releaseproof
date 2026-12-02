@@ -15,3 +15,5 @@ export function workspaceInfo(): WorkspaceInfo {
 export * from './validate.ts';
 export * from './git.ts';
 export * from './loaders.ts';
+export * from './risk.ts';
+export * from './rollback.ts';
