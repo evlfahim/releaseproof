@@ -34,3 +34,10 @@ describe('renderMarkdown', () => {
     expect(md).toContain('## Unknowns');
   });
 });
+
+describe('risk threshold', () => {
+  it('filters risks below threshold', () => {
+    const note = buildShipNote({ repo: 'r', commits: [], pullRequests: [], testRuns: [], screenshots: [] }, 'v', { riskThreshold: 50 });
+    expect(note.risks.every(r => r.score >= 50)).toBe(true);
+  });
+});

@@ -2,8 +2,13 @@ import type { ProofInput, ShipNote, RiskItem } from './types.ts';
 import { scoreRisks, overallDecision, riskSummary } from './risk.ts';
 import { buildRollbackPlan } from './rollback.ts';
 
-export function buildShipNote(input: ProofInput, version = 'unreleased'): ShipNote {
-  const risks = scoreRisks(input);
+export interface BuildShipNoteOptions {
+  riskThreshold?: number;
+}
+
+export function buildShipNote(input: ProofInput, version = 'unreleased', opts: BuildShipNoteOptions = {}): ShipNote {
+  const threshold = opts.riskThreshold ?? 0;
+  const risks = scoreRisks(input).filter(r => r.score >= threshold);
   const rollback = buildRollbackPlan(input);
   const decision = overallDecision(risks);
   const totalTests = input.testRuns.reduce((s, r) => s + r.total, 0);

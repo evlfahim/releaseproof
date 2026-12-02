@@ -8,22 +8,52 @@ const get = (flag: string): string | undefined => {
   return i >= 0 ? args[i + 1] : undefined;
 };
 
+const HELP = `Usage: releaseproof [options]
+
+Options:
+  --repo <path>          Repository path (default: .)
+  --since <tag>          Only include commits since this tag (default: last tag)
+  --input <proof.json>   Load a full proof input JSON file
+  --tests <file>         Load test runs JSON (array or { testRuns: [...] })
+  --screenshots <dir>    Load screenshots from a directory
+  --gh                   Enrich with pull requests via gh CLI (ignored with --offline)
+  --offline              Offline mode: never call gh or the network
+  --format <fmt>         Output format: md | html | json | all (default: all when files given, else summary)
+  --risk-threshold <n>   Only keep risks with score >= n (0-100, default: 0)
+  --out <md>             Write Markdown ship note to <md>
+  --html <html>          Write printable HTML one-pager to <html>
+  --json [proof.json]    Print/write proof.json (bare --json prints summary JSON to stdout)
+  -h, --help             Show this help
+`;
+
+if (args.includes('--help') || args.includes('-h')) {
+  console.log(HELP);
+  process.exit(0);
+}
+
 const repo = get('--repo') ?? '.';
 const since = get('--since');
 const input = get('--input');
 const tests = get('--tests');
 const shots = get('--screenshots');
-const gh = args.includes('--gh');
+const offline = args.includes('--offline');
+const gh = args.includes('--gh') && !offline;
+const format = (get('--format') ?? 'all').toLowerCase();
+if (!['md', 'html', 'json', 'all'].includes(format)) {
+  console.error(`Unknown --format "${format}" (expected md|html|json|all)`);
+  process.exit(2);
+}
+const thresholdRaw = get('--risk-threshold');
+const riskThreshold = thresholdRaw === undefined ? 0 : Number(thresholdRaw);
+if (!Number.isFinite(riskThreshold) || riskThreshold < 0 || riskThreshold > 100) {
+  console.error('--risk-threshold must be a number between 0 and 100');
+  process.exit(2);
+}
 const jsonIdx = args.indexOf('--json');
 const jsonPath = jsonIdx >= 0 && args[jsonIdx + 1] && !args[jsonIdx + 1].startsWith('--') ? args[jsonIdx + 1] : undefined;
-const json = jsonIdx >= 0;
+const json = jsonIdx >= 0 || format === 'json';
 const out = get('--out');
 const html = get('--html');
-
-if (args.includes('--help') || args.includes('-h')) {
-  console.log('Usage: releaseproof [--repo <path>] [--since <tag>] [--input <proof.json>] [--tests <file>] [--screenshots <dir>] [--gh] [--out <md>] [--html <html>] [--json [proof.json]]');
-  process.exit(0);
-}
 
 const lastTag = getLastTag(repo);
 const effectiveSince = since ?? lastTag ?? undefined;
@@ -44,15 +74,28 @@ if (tests) proofInput.testRuns = loadTestRunsFile(tests);
 if (shots) proofInput.screenshots = loadScreenshotsDir(shots);
 if (gh) proofInput.pullRequests = loadPullRequestsGh(repo, effectiveSince);
 
-const note = buildShipNote(proofInput);
+const note = buildShipNote(proofInput, 'unreleased', { riskThreshold });
+
+const wantMd = format === 'all' || format === 'md';
+const wantHtml = format === 'all' || format === 'html';
+const wantJson = format === 'all' || format === 'json';
+
 let wrote = false;
-if (out) { writeFileSync(out, renderMarkdown(note)); console.log(`wrote ${out}`); wrote = true; }
-if (html) { writeFileSync(html, renderHtml(note)); console.log(`wrote ${html}`); wrote = true; }
-if (json && jsonPath) { writeFileSync(jsonPath, renderProofJson(note)); console.log(`wrote ${jsonPath}`); wrote = true; }
+if (out && wantMd) { writeFileSync(out, renderMarkdown(note)); console.log(`wrote ${out}`); wrote = true; }
+if (html && wantHtml) { writeFileSync(html, renderHtml(note)); console.log(`wrote ${html}`); wrote = true; }
+if (json && jsonPath && wantJson) { writeFileSync(jsonPath, renderProofJson(note)); console.log(`wrote ${jsonPath}`); wrote = true; }
 if (wrote) process.exit(0);
 
-if (json) {
-  console.log(JSON.stringify({ repo, since: effectiveSince ?? null, lastTag, commits: proofInput.commits, files, pullRequests: proofInput.pullRequests, testRuns: proofInput.testRuns, screenshots: proofInput.screenshots }, null, 2));
+if (json && wantJson) {
+  if (format === 'json' && !jsonPath && args.indexOf('--json') < 0) {
+    console.log(renderProofJson(note));
+  } else {
+    console.log(JSON.stringify({ repo, since: effectiveSince ?? null, lastTag, commits: proofInput.commits, files, pullRequests: proofInput.pullRequests, testRuns: proofInput.testRuns, screenshots: proofInput.screenshots }, null, 2));
+  }
+} else if (wantHtml && !html) {
+  console.log(renderHtml(note));
+} else if (wantMd && !out) {
+  console.log(renderMarkdown(note));
 } else {
   const info = workspaceInfo();
   console.log(`releaseproof CLI (${info.version})`);
