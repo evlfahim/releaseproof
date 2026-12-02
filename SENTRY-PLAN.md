@@ -43,5 +43,5 @@ Keep packages/core pure TypeScript with no vscode/DOM imports; CLI and web impor
 - [x] 13. Add README with install, run, input format, offline behavior and plugin/extension packaging notes; verify with `pnpm cli -- --repo . --out README-check.md`
 - [x] 14. Catch missing/invalid --input and --repo errors and print friendly messages with non-zero exit codes
 - [x] 15. Document --gh/GH_TOKEN behavior and offline guarantees in the README
-- [ ] 16. Verify screenshot gallery markup and add visible diff-status badges to the HTML one-pager
+- [x] 16. Verify screenshot gallery markup and add visible diff-status badges to the HTML one-pager
 - [ ] 17. Add a non-zero exit or explicit warning when a repo yields an empty ship note
