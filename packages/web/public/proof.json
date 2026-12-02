@@ -1,0 +1,173 @@
+{
+  "version": "unreleased",
+  "generatedAt": "2026-12-02T16:06:04.084Z",
+  "repo": "example/releaseproof",
+  "since": "v0.1.0",
+  "summary": "2 commit(s), 2 PR(s) (2 merged), 42 test(s) (0 failed, 1 flaky), 3 changed file(s).",
+  "whyShip": [
+    "All 42 tests pass (1 flaky).",
+    "2 PR(s) merged into the range.",
+    "No screenshot regressions detected.",
+    "Rollback anchor available: v0.1.0."
+  ],
+  "risks": [
+    {
+      "id": "migrations",
+      "title": "1 migration(s)",
+      "severity": "medium",
+      "score": 35,
+      "category": "rollback",
+      "detail": "0001_init",
+      "evidence": [
+        "0001_init"
+      ]
+    },
+    {
+      "id": "screenshots-unknown",
+      "title": "Screenshot diffs unverified",
+      "severity": "low",
+      "score": 15,
+      "category": "screenshots",
+      "detail": "2 screenshot(s) have no diff status.",
+      "evidence": [
+        "home",
+        "settings"
+      ]
+    },
+    {
+      "id": "files-changed",
+      "title": "3 file(s) changed",
+      "severity": "low",
+      "score": 6,
+      "category": "files",
+      "detail": "No high-risk paths touched.",
+      "evidence": []
+    },
+    {
+      "id": "tests-failures",
+      "title": "1 flaky test(s)",
+      "severity": "low",
+      "score": 6,
+      "category": "tests",
+      "detail": "0 failed, 1 flaky, 1 skipped out of 42 tests across 1 suite(s).",
+      "evidence": [
+        "unit"
+      ]
+    }
+  ],
+  "rollback": {
+    "lastKnownGood": "v0.1.0",
+    "tag": "v0.1.0",
+    "migrations": [
+      "0001_init"
+    ],
+    "featureFlags": [
+      "new-ship-note"
+    ],
+    "steps": [
+      "Revert to last-known-good commit v0.1.0.",
+      "Apply rollback migrations for: 0001_init.",
+      "Disable feature flags: new-ship-note."
+    ],
+    "notes": [
+      "Migrations may be irreversible; confirm down-migrations exist.",
+      "Latest commit in range: abc123d (feat: add ship note generator)."
+    ]
+  },
+  "evidence": {
+    "commits": [
+      {
+        "sha": "abc123def456",
+        "shortSha": "abc123d",
+        "message": "feat: add ship note generator",
+        "author": "Ada",
+        "date": "2026-11-28T10:00:00Z",
+        "files": [
+          "packages/core/src/index.ts",
+          "packages/cli/src/cli.ts"
+        ],
+        "prNumber": 12,
+        "prUrl": "https://example.com/pr/12"
+      },
+      {
+        "sha": "def456abc123",
+        "shortSha": "def456a",
+        "message": "fix: handle empty test run",
+        "author": "Grace",
+        "date": "2026-11-29T09:30:00Z",
+        "files": [
+          "packages/core/src/types.ts"
+        ],
+        "prNumber": 13
+      }
+    ],
+    "pullRequests": [
+      {
+        "number": 12,
+        "title": "Add ship note generator",
+        "url": "https://example.com/pr/12",
+        "state": "merged",
+        "author": "Ada",
+        "mergedAt": "2026-11-28T11:00:00Z",
+        "labels": [
+          "feature"
+        ],
+        "commits": [
+          "abc123def456"
+        ]
+      },
+      {
+        "number": 13,
+        "title": "Handle empty test run",
+        "state": "merged",
+        "author": "Grace",
+        "mergedAt": "2026-11-29T10:00:00Z",
+        "commits": [
+          "def456abc123"
+        ]
+      }
+    ],
+    "testRuns": [
+      {
+        "suite": "unit",
+        "status": "passed",
+        "startedAt": "2026-11-29T12:00:00Z",
+        "finishedAt": "2026-11-29T12:01:00Z",
+        "total": 42,
+        "passed": 40,
+        "failed": 0,
+        "skipped": 1,
+        "flaky": 1,
+        "results": [
+          {
+            "name": "risk scoring",
+            "status": "flaky",
+            "durationMs": 120,
+            "retries": 1
+          },
+          {
+            "name": "markdown output",
+            "status": "passed",
+            "durationMs": 80
+          }
+        ]
+      }
+    ],
+    "screenshots": [
+      {
+        "id": "home",
+        "path": "fixtures/shots/home.png",
+        "caption": "home"
+      },
+      {
+        "id": "settings",
+        "path": "fixtures/shots/settings.png",
+        "caption": "settings"
+      }
+    ]
+  },
+  "unknowns": [
+    "Some screenshot diffs are unverified."
+  ],
+  "decision": "needs-review"
+}
