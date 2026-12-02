@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ship Note — unreleased</title>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif; max-width: 880px; margin: 0 auto; padding: 32px 24px; color: #1c1c1e; line-height: 1.5; }
+  h1 { font-size: 1.8rem; margin: 0 0 4px; }
+  h2 { font-size: 1.15rem; border-bottom: 2px solid #eee; padding-bottom: 4px; margin-top: 32px; }
+  .meta { color: #555; font-size: 0.9rem; }
+  .decision { display: inline-block; padding: 6px 14px; border-radius: 6px; color: #fff; font-weight: 700; letter-spacing: 0.05em; margin: 12px 0; }
+  .summary { background: #f6f8fa; border-radius: 8px; padding: 12px 16px; }
+  ul { padding-left: 22px; }
+  li { margin: 6px 0; }
+  .risk { border: 1px solid #e5e5e5; border-radius: 8px; padding: 10px 14px; margin: 10px 0; }
+  .risk-head { display: flex; align-items: center; gap: 10px; }
+  .badge { color: #fff; font-size: 0.7rem; font-weight: 700; padding: 2px 8px; border-radius: 4px; }
+  .score { margin-left: auto; color: #555; font-variant-numeric: tabular-nums; }
+  .ev { color: #555; font-size: 0.85rem; }
+  .note { background: #fff8e1; border-left: 4px solid #f9a825; padding: 8px 12px; border-radius: 4px; }
+  code { background: #f0f0f0; padding: 1px 5px; border-radius: 4px; font-size: 0.85em; }
+  @media print { body { padding: 0; } h2 { page-break-after: avoid; } .risk { page-break-inside: avoid; } }
+</style>
+</head>
+<body>
+<h1>Ship Note — unreleased</h1>
+<p class="meta">Repo: . &nbsp;·&nbsp; Since: v0.1.0 &nbsp;·&nbsp; Generated: 2026-12-02T16:03:03.042Z</p>
+<div class="decision" style="background:#c62828">DO-NOT-SHIP</div>
+<h2>Summary</h2>
+<div class="summary"><p>10 commit(s), 0 PR(s) (0 merged), 0 test(s) (0 failed, 0 flaky), 34 changed file(s).</p><p>Risk profile: 3 risk(s): 1 low, 1 high, 1 critical</p></div>
+<h2>Why ship</h2>
+<ul><li>Rollback anchor available: v0.1.0.</li></ul>
+<h2>Risk register</h2>
+<ul class="risks">
+    <li class="risk">
+      <div class="risk-head"><span class="badge" style="background:#c62828">CRITICAL</span>
+      <strong>34 file(s) changed</strong><span class="score">84/100</span></div>
+      <p>2 risky path(s): packages/vscode-extension/tsconfig.json, vitest.config.ts</p>
+      <p class="ev">Evidence: packages/vscode-extension/tsconfig.json, vitest.config.ts</p>
+    </li>
+    <li class="risk">
+      <div class="risk-head"><span class="badge" style="background:#ef6c00">HIGH</span>
+      <strong>No test evidence</strong><span class="score">60/100</span></div>
+      <p>No test runs were provided; safety cannot be verified from evidence.</p>
+      
+    </li>
+    <li class="risk">
+      <div class="risk-head"><span class="badge" style="background:#2e7d32">LOW</span>
+      <strong>No PR evidence</strong><span class="score">20/100</span></div>
+      <p>Commits exist but no pull requests were provided.</p>
+      
+    </li></ul>
+<h2>Rollback plan</h2>
+<ul>
+  <li>Last known good: v0.1.0</li>
+  <li>Tag: v0.1.0</li>
+  
+  
+</ul>
+<ol><li>Revert to last-known-good tag v0.1.0.</li></ol>
+<p class="note">Latest commit in range: 44d44b3 (Step 6: Generate Markdown ship note with summary, why ship, risks, rollback and evidence; verify with `pnpm cli -- --repo . --out ship-note.md`).</p>
+<h2>Evidence</h2>
+<h3>Commits</h3><ul><li><code>44d44b3</code> Step 6: Generate Markdown ship note with summary, why ship, risks, rollback and evidence; verify with `pnpm cli -- --repo . --out ship-note.md` — Jarvis Sentry (2026-12-02T16:01:21+00:00)</li><li><code>a09b9d0</code> Step 6: Markdown ship note generator (buildShipNote, renderMarkdown) + CLI --out — Jarvis Sentry (2026-12-02T16:01:16+00:00)</li><li><code>6265b93</code> Step 5: Implement deterministic risk scoring and rollback planner; verify with `pnpm test -- risk` — Jarvis Sentry (2026-12-02T15:59:11+00:00)</li><li><code>190c32f</code> Step 5: deterministic risk scoring and rollback planner — Jarvis Sentry (2026-12-02T15:59:06+00:00)</li><li><code>5d992de</code> Step 4: Add PR/test/screenshot loaders for local JSON and optional gh CLI; verify with `pnpm cli -- --repo . --input ./fixtures/proof.json --json` — Jarvis Sentry (2026-12-02T15:57:16+00:00)</li><li><code>2fc7977</code> Step 4: PR/test/screenshot loaders for local JSON and optional gh CLI — Jarvis Sentry (2026-12-02T15:57:11+00:00)</li><li><code>ef5bf9c</code> Step 3: Add git reader that lists commits since last tag and changed files; verify with `pnpm cli -- --repo . --since v0.1.0 --json` — Jarvis Sentry (2026-12-02T15:55:08+00:00)</li><li><code>45a0c31</code> Step 3: Add git reader (commits since tag, changed files, last tag) — Jarvis Sentry (2026-12-02T15:55:03+00:00)</li><li><code>da3149d</code> Step 2: Implement core types for Commit, PullRequest, TestRun, Screenshot, RiskItem and ShipNote; add fixtures and `pnpm test` — Jarvis Sentry (2026-12-02T15:52:51+00:00)</li><li><code>3d12f05</code> Step 1: Set up pnpm workspace with packages/core, packages/cli, packages/web and packages/vscode-extension; add Vitest and run `pnpm test` — Jarvis Sentry (2026-12-02T15:51:27+00:00)</li></ul>
+<h3>Pull requests</h3><ul><li>No pull requests.</li></ul>
+<h3>Test runs</h3><ul><li>No test runs.</li></ul>
+<h3>Screenshots</h3><ul><li>No screenshots.</li></ul>
+<h2>Unknowns</h2>
+<ul><li>No test evidence provided.</li><li>No pull requests provided for the commits in range.</li></ul>
+</body>
+</html>
