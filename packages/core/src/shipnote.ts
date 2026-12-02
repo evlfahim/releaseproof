@@ -4,10 +4,12 @@ import { buildRollbackPlan } from './rollback.ts';
 
 export interface BuildShipNoteOptions {
   riskThreshold?: number;
+  generatedAt?: string;
 }
 
 export function buildShipNote(input: ProofInput, version = 'unreleased', opts: BuildShipNoteOptions = {}): ShipNote {
   const threshold = opts.riskThreshold ?? 0;
+  const generatedAt = opts.generatedAt ?? new Date().toISOString();
   const risks = scoreRisks(input).filter(r => r.score >= threshold);
   const rollback = buildRollbackPlan(input);
   const decision = overallDecision(risks);
@@ -35,7 +37,7 @@ export function buildShipNote(input: ProofInput, version = 'unreleased', opts: B
 
   return {
     version,
-    generatedAt: new Date().toISOString(),
+    generatedAt,
     repo: input.repo,
     since: input.since,
     summary,

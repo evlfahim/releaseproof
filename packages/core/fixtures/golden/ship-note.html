@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ship Note — v0.2.0</title>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif; max-width: 880px; margin: 0 auto; padding: 32px 24px; color: #1c1c1e; line-height: 1.5; }
+  h1 { font-size: 1.8rem; margin: 0 0 4px; }
+  h2 { font-size: 1.15rem; border-bottom: 2px solid #eee; padding-bottom: 4px; margin-top: 32px; }
+  .meta { color: #555; font-size: 0.9rem; }
+  .decision { display: inline-block; padding: 6px 14px; border-radius: 6px; color: #fff; font-weight: 700; letter-spacing: 0.05em; margin: 12px 0; }
+  .summary { background: #f6f8fa; border-radius: 8px; padding: 12px 16px; }
+  ul { padding-left: 22px; }
+  li { margin: 6px 0; }
+  .risk { border: 1px solid #e5e5e5; border-radius: 8px; padding: 10px 14px; margin: 10px 0; }
+  .risk-head { display: flex; align-items: center; gap: 10px; }
+  .badge { color: #fff; font-size: 0.7rem; font-weight: 700; padding: 2px 8px; border-radius: 4px; }
+  .score { margin-left: auto; color: #555; font-variant-numeric: tabular-nums; }
+  .ev { color: #555; font-size: 0.85rem; }
+  .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
+  .shot { margin: 0; border: 1px solid #e5e5e5; border-radius: 8px; overflow: hidden; background: #fff; }
+  .shot img { width: 100%; height: 160px; object-fit: cover; display: block; background: #f0f0f0; }
+  .shot .missing { padding: 40px 12px; text-align: center; color: #888; font-size: 0.85rem; }
+  .shot figcaption { padding: 8px 10px; font-size: 0.85rem; }
+  .shot .taken { color: #888; font-size: 0.75rem; }
+  .shot .diff { font-size: 0.7rem; font-weight: 700; padding: 1px 6px; border-radius: 4px; color: #fff; background: #555; }
+  .shot .diff.none { background: #2e7d32; } .shot .diff.changed { background: #c62828; } .shot .diff.unknown { background: #f9a825; }
+  .note { background: #fff8e1; border-left: 4px solid #f9a825; padding: 8px 12px; border-radius: 4px; }
+  code { background: #f0f0f0; padding: 1px 5px; border-radius: 4px; font-size: 0.85em; }
+  @media print { body { padding: 0; } h2 { page-break-after: avoid; } .risk { page-break-inside: avoid; } }
+</style>
+</head>
+<body>
+<h1>Ship Note — v0.2.0</h1>
+<p class="meta">Repo: example/releaseproof &nbsp;·&nbsp; Since: v0.1.0 &nbsp;·&nbsp; Generated: 2026-12-02T00:00:00.000Z</p>
+<div class="decision" style="background:#f9a825">NEEDS-REVIEW</div>
+<h2>Summary</h2>
+<div class="summary"><p>2 commit(s), 2 PR(s) (2 merged), 42 test(s) (0 failed, 1 flaky), 3 changed file(s).</p><p>Risk profile: 3 risk(s): 2 low, 1 medium</p></div>
+<h2>Why ship</h2>
+<ul><li>All 42 tests pass (1 flaky).</li><li>2 PR(s) merged into the range.</li><li>No screenshot regressions detected.</li><li>Rollback anchor available: v0.1.0.</li></ul>
+<h2>Risk register</h2>
+<ul class="risks">
+    <li class="risk">
+      <div class="risk-head"><span class="badge" style="background:#f9a825">MEDIUM</span>
+      <strong>1 migration(s)</strong><span class="score">35/100</span></div>
+      <p>0001_init</p>
+      <p class="ev">Evidence: 0001_init</p>
+    </li>
+    <li class="risk">
+      <div class="risk-head"><span class="badge" style="background:#2e7d32">LOW</span>
+      <strong>3 file(s) changed</strong><span class="score">6/100</span></div>
+      <p>No high-risk paths touched.</p>
+      
+    </li>
+    <li class="risk">
+      <div class="risk-head"><span class="badge" style="background:#2e7d32">LOW</span>
+      <strong>1 flaky test(s)</strong><span class="score">6/100</span></div>
+      <p>0 failed, 1 flaky, 1 skipped out of 42 tests across 1 suite(s).</p>
+      <p class="ev">Evidence: unit</p>
+    </li></ul>
+<h2>Rollback plan</h2>
+<ul>
+  <li>Last known good: v0.1.0</li>
+  <li>Tag: v0.1.0</li>
+  <li>Migrations: 0001_init</li>
+  <li>Feature flags: new-ship-note</li>
+</ul>
+<ol><li>Revert to last-known-good commit v0.1.0.</li><li>Apply rollback migrations for: 0001_init.</li><li>Disable feature flags: new-ship-note.</li></ol>
+<p class="note">Migrations may be irreversible; confirm down-migrations exist.</p><p class="note">Latest commit in range: abc123d (feat: add ship note generator).</p>
+<h2>Evidence</h2>
+<h3>Commits</h3><ul><li><code>abc123d</code> feat: add ship note generator — Ada (2026-11-28T10:00:00Z)</li><li><code>def456a</code> fix: handle empty test run — Grace (2026-11-29T09:30:00Z)</li></ul>
+<h3>Pull requests</h3><ul><li>#12 Add ship note generator (merged) — <a href="https://example.com/pr/12">https://example.com/pr/12</a></li><li>#13 Handle empty test run (merged)</li></ul>
+<h3>Test runs</h3><ul><li>unit: passed — 40/42 passed, 0 failed, 1 flaky, 1 skipped</li></ul>
+<h3>Screenshots</h3><div class="gallery"><figure class="shot"><div class="missing">image not found: fixtures/shots/does-not-exist.png</div><figcaption><strong>Home page renders ship note</strong> <span class="taken">2026-11-29T12:05:00Z</span> <span class="diff none">diff: none</span></figcaption></figure></div>
+<h2>Unknowns</h2>
+<ul><li>None.</li></ul>
+</body>
+</html>
