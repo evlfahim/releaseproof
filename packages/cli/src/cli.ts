@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 import { writeFileSync } from 'node:fs';
-import { workspaceInfo, buildShipNote, renderMarkdown, getLastTag, listCommitsSince, changedFilesSince, loadProofInputFile, loadTestRunsFile, loadScreenshotsDir, loadPullRequestsGh } from '@releaseproof/core';
+import { workspaceInfo, buildShipNote, renderMarkdown, renderHtml, renderProofJson, getLastTag, listCommitsSince, changedFilesSince, loadProofInputFile, loadTestRunsFile, loadScreenshotsDir, loadPullRequestsGh } from '@releaseproof/core';
 
 const args = process.argv.slice(2);
 const get = (flag: string): string | undefined => {
@@ -14,11 +14,14 @@ const input = get('--input');
 const tests = get('--tests');
 const shots = get('--screenshots');
 const gh = args.includes('--gh');
-const json = args.includes('--json');
+const jsonIdx = args.indexOf('--json');
+const jsonPath = jsonIdx >= 0 && args[jsonIdx + 1] && !args[jsonIdx + 1].startsWith('--') ? args[jsonIdx + 1] : undefined;
+const json = jsonIdx >= 0;
 const out = get('--out');
+const html = get('--html');
 
 if (args.includes('--help') || args.includes('-h')) {
-  console.log('Usage: releaseproof [--repo <path>] [--since <tag>] [--input <proof.json>] [--tests <file>] [--screenshots <dir>] [--gh] [--json]');
+  console.log('Usage: releaseproof [--repo <path>] [--since <tag>] [--input <proof.json>] [--tests <file>] [--screenshots <dir>] [--gh] [--out <md>] [--html <html>] [--json [proof.json]]');
   process.exit(0);
 }
 
@@ -41,12 +44,12 @@ if (tests) proofInput.testRuns = loadTestRunsFile(tests);
 if (shots) proofInput.screenshots = loadScreenshotsDir(shots);
 if (gh) proofInput.pullRequests = loadPullRequestsGh(repo, effectiveSince);
 
-if (out) {
-  const note = buildShipNote(proofInput);
-  writeFileSync(out, renderMarkdown(note));
-  console.log(`wrote ${out}`);
-  process.exit(0);
-}
+const note = buildShipNote(proofInput);
+let wrote = false;
+if (out) { writeFileSync(out, renderMarkdown(note)); console.log(`wrote ${out}`); wrote = true; }
+if (html) { writeFileSync(html, renderHtml(note)); console.log(`wrote ${html}`); wrote = true; }
+if (json && jsonPath) { writeFileSync(jsonPath, renderProofJson(note)); console.log(`wrote ${jsonPath}`); wrote = true; }
+if (wrote) process.exit(0);
 
 if (json) {
   console.log(JSON.stringify({ repo, since: effectiveSince ?? null, lastTag, commits: proofInput.commits, files, pullRequests: proofInput.pullRequests, testRuns: proofInput.testRuns, screenshots: proofInput.screenshots }, null, 2));
