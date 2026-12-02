@@ -40,4 +40,4 @@ Keep packages/core pure TypeScript with no vscode/DOM imports; CLI and web impor
 - [x] 10. Add VS Code extension skeleton that calls core and shows the ship note in a webview; verify with `pnpm vscode:compile`
 - [x] 11. Add CLI flags for offline mode, output format, since-tag and risk threshold; verify with `pnpm cli -- --help`
 - [x] 12. Add snapshot tests for Markdown/HTML output and a golden fixture; verify with `pnpm test -- snapshot`
-- [ ] 13. Add README with install, run, input format, offline behavior and plugin/extension packaging notes; verify with `pnpm cli -- --repo . --out README-check.md`
+- [x] 13. Add README with install, run, input format, offline behavior and plugin/extension packaging notes; verify with `pnpm cli -- --repo . --out README-check.md`
