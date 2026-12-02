@@ -32,7 +32,7 @@ Keep packages/core pure TypeScript with no vscode/DOM imports; CLI and web impor
 - [x] 2. Implement core types for Commit, PullRequest, TestRun, Screenshot, RiskItem and ShipNote; add fixtures and `pnpm test`
 - [x] 3. Add git reader that lists commits since last tag and changed files; verify with `pnpm cli -- --repo . --since v0.1.0 --json`
 - [x] 4. Add PR/test/screenshot loaders for local JSON and optional gh CLI; verify with `pnpm cli -- --repo . --input ./fixtures/proof.json --json`
-- [ ] 5. Implement deterministic risk scoring and rollback planner; verify with `pnpm test -- risk`
+- [x] 5. Implement deterministic risk scoring and rollback planner; verify with `pnpm test -- risk`
 - [ ] 6. Generate Markdown ship note with summary, why ship, risks, rollback and evidence; verify with `pnpm cli -- --repo . --out ship-note.md`
 - [ ] 7. Generate printable HTML one-pager and proof.json; verify with `pnpm cli -- --repo . --html ship-note.html --json proof.json`
 - [ ] 8. Add screenshot gallery and captions from local images; verify by opening `ship-note.html`
